@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ورقة 🍁 — القالب المتحوّل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-root" id="appRoot">
+    <header class="topbar glass" id="topbar">
+      <div class="brand">
+        <!-- Realistic-ish maple leaf SVG (stylized but natural) -->
+        <div class="logo" id="logoWrap" aria-hidden="true" title="ورقة">
+          <svg id="mapleLogo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="56" height="56" role="img" preserveAspectRatio="xMidYMid">
+            <defs>
+              <linearGradient id="leafGrad" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#FFB347"/>
+                <stop offset="0.45" stop-color="#FF7A18"/>
+                <stop offset="1" stop-color="#AF002D"/>
+              </linearGradient>
+              <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <!-- complex leaf path (stylized natural shape) -->
+            <g filter="url(#shadow)">
+              <path d="M60 6c6 6 10 14 14 20 8-2 18 0 22 6 1 2 0 6-1 9 6 1 12 5 12 11 0 4-4 8-8 11 3 4 4 10 2 15-2 5-6 8-11 11-7 4-13 3-18 0-4 3-9 6-16 6s-12-3-16-6c-5 3-11 4-18 0-6-3-9-6-11-11-2-5-1-11 2-15-4-3-8-7-8-11 0-6 6-10 12-11-1-3-2-7-1-9 4-6 14-8 22-6 4-6 8-14 14-20z"
+                    fill="url(#leafGrad)" stroke="rgba(0,0,0,0.06)" stroke-width="0.5"/>
+              <!-- central vein -->
+              <path d="M60 8 C62 18, 58 28, 60 40 C62 52, 58 68, 60 100" stroke="rgba(0,0,0,0.08)" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="brand-text">
+          <h1 id="appNameTitle">ورقة</h1>
+          <p class="tag muted" id="appTag">الورقة المتحولة — اصنع تطبيقك في لحظة</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <select id="langSelect" class="lang-select" aria-label="اختيار اللغة"></select>
+
+        <div class="theme-toggle">
+          <button id="themeToggle" class="btn ghost" title="تبديل الوضع">🌗</button>
+        </div>
+
+        <label class="switch">
+          <input id="allowScripts" type="checkbox">
+          <span id="allowLabel">سماح سكربت</span>
+        </label>
+
+        <button id="btnRunShell" class="btn ghost" id="runShellBtn">العودة إلى الورقة</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: Creator & Library -->
+      <aside class="panel left glass" id="leftPanel">
+        <div class="panel-head">
+          <h2 id="createTitle">أنشئ تطبيقاً</h2>
+          <small class="muted" id="createSubtitle">اكتب وصفاً سريعاً أو ألصق كود HTML</small>
+        </div>
+
+        <label id="labelAppName">اسم التطبيق</label>
+        <input id="uiAppName" placeholder="مثال: مفكرتي السريعة">
+
+        <label id="labelDesc">وصف قصير (لتوليد سريع)</label>
+        <textarea id="uiAppDesc" rows="2" placeholder="مثال: مفكرة + قائمة مهام + مؤقت"></textarea>
+
+        <div class="row">
+          <button id="btnGenerate" class="btn primary">✨ توليد سريع</button>
+          <button id="btnLoadTemplate" class="btn">قالب فارغ</button>
+        </div>
+
+        <label id="labelEditor">محرّر الكود (HTML)</label>
+        <textarea id="codeEditor" class="code" placeholder="ضع هنا كود HTML (جزء body أو صفحة كاملة)"></textarea>
+
+        <div class="row">
+          <button id="btnPreview" class="btn success">▶ معاينة</button>
+          <button id="btnSave" class="btn accent">💾 حفظ</button>
+          <button id="btnDownload" class="btn">⬇ تنزيل</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="panel-head">
+          <h3 id="libraryTitle">مكتبتي</h3>
+          <small class="muted" id="librarySubtitle">التطبيقات المحفوظة محليًا</small>
+        </div>
+
+        <input id="searchInput" placeholder="🔍 ابحث عن تطبيق..." />
+
+        <div id="appList" class="app-list" aria-live="polite"></div>
+
+      </aside>
+
+      <!-- RIGHT: Viewer -->
+      <section class="panel right glass" id="rightPanel">
+        <div class="viewer-top">
+          <div>
+            <h2 id="viewerTitle">الورقة — لا يوجد تطبيق محمّل</h2>
+            <small id="viewerSubtitle" class="muted">اختر تطبيقاً من المكتبة أو أنشئ واحداً الآن</small>
+          </div>
+          <div class="viewer-controls">
+            <button id="btnOpenEditor" class="btn">✏ المحرّر</button>
+            <button id="btnClearLibrary" class="btn ghost">🗑 مسح المكتبة</button>
+          </div>
+        </div>
+
+        <div class="iframe-wrap">
+          <iframe id="appFrame" sandbox="allow-forms"></iframe>
+          <div id="iframeOverlay" class="iframe-overlay hidden">تم تعطيل السكربتات — لتفعيل، فعّل خيار "سماح سكربت".</div>
+        </div>
+
+        <div class="logs glass small">
+          <details open><summary id="logSummary">سجل النشاط</summary>
+            <pre id="logArea" aria-live="polite"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card glass">
+        <h3 id="editTitle">تعديل التطبيق</h3>
+        <label id="editLabelName">الاسم</label>
+        <input id="editName" />
+        <label id="editLabelCode">كود HTML</label>
+        <textarea id="editCode" class="code" rows="10"></textarea>
+        <div class="modal-actions">
+          <button id="saveEdit" class="btn accent">💾 حفظ</button>
+          <button id="cancelEdit" class="btn ghost">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer glass">
+      <div id="footerBrand">ورقة 🍁 — الورقة المتحولة</div>
+      <small class="muted" id="footerNote">مصنوع بحب · يعمل محليًا · احفظ ما تبتكره</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

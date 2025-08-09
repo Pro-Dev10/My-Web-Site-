@@ -1,0 +1,138 @@
+/* Maple -> "ورقة" visual theme: modern glass + natural maple tones + animations */
+
+/* variables */
+:root{
+  --bg-dark:#061221;
+  --bg-mid:#073145;
+  --glass: rgba(255,255,255,0.04);
+  --muted: #bcd3ff;
+  --accentA: #FFB347; /* light orange */
+  --accentB: #AF002D; /* deep red */
+  --accent2: #06b6d4; /* teal accent */
+  --success: #10b981;
+  --card-radius:14px;
+  --shadow: 0 12px 40px rgba(2,6,23,0.65);
+  --glass-border: 1px solid rgba(255,255,255,0.04);
+  --glass-strong: rgba(255,255,255,0.06);
+  --text: #eef6ff;
+}
+
+/* dark/light auto via prefers-color-scheme */
+@media (prefers-color-scheme: light) {
+  :root{
+    --bg-dark:#f3f6fb;
+    --bg-mid:#e6eefc;
+    --glass: rgba(255,255,255,0.85);
+    --glass-border: 1px solid rgba(17,24,39,0.06);
+    --text: #0b1220;
+  }
+  body.light-mode { background: linear-gradient(180deg,var(--bg-dark),var(--bg-mid)); color:var(--text); }
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,'Segoe UI',Arial}
+body{
+  background:
+    radial-gradient(900px 400px at 12% 12%, rgba(255,186,105,0.06), transparent),
+    radial-gradient(800px 300px at 88% 88%, rgba(6,182,212,0.04), transparent),
+    linear-gradient(180deg,var(--bg-dark),var(--bg-mid));
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:18px;
+}
+
+/* app container */
+.app-root{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}
+
+/* topbar */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:var(--card-radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  backdrop-filter: blur(10px);
+  border:var(--glass-border);
+  box-shadow:var(--shadow);
+}
+
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:64px;height:64px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accentA),var(--accentB));box-shadow:0 8px 30px rgba(0,0,0,0.4);transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .6s}
+.logo.hidden{opacity:0;transform:scale(.8)}
+.brand h1{margin:0;font-size:20px}
+.tag, .muted{color:var(--muted);font-size:13px;margin:0}
+
+/* top actions */
+.top-actions{display:flex;gap:10px;align-items:center}
+.lang-select{background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;padding:8px;border-radius:8px}
+.theme-toggle .btn{padding:8px}
+
+/* buttons */
+.btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accentA),var(--accentB));color:white;border:none;box-shadow:0 10px 30px rgba(255,122,24,0.12)}
+.btn.success{background:var(--success);color:white;border:none}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.btn.accent{background:linear-gradient(90deg,#645cff,#0ea5e9);color:white;border:none}
+
+/* layout */
+.layout{display:grid;grid-template-columns:380px 1fr;gap:18px}
+.panel{padding:16px;border-radius:var(--card-radius);border:var(--glass-border);background:var(--glass);backdrop-filter: blur(8px);box-shadow:var(--shadow)}
+.left{display:flex;flex-direction:column;gap:10px;max-height:78vh;overflow:auto}
+.right{display:flex;flex-direction:column;gap:12px}
+
+/* inputs */
+label{font-weight:700;color:var(--text);font-size:13px}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:inherit;outline:none}
+input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.45)}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;min-height:150px;white-space:pre-wrap}
+
+/* helpers */
+.row{display:flex;gap:8px}
+.divider{border:none;border-top:1px solid rgba(255,255,255,0.03);margin:6px 0}
+
+/* library */
+.app-list{display:grid;gap:10px;margin-top:6px}
+.app-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.app-item .meta{display:flex;flex-direction:column}
+.app-item .meta strong{font-size:15px}
+.app-item .meta small{color:var(--muted)}
+.app-item .actions{display:flex;gap:8px}
+.app-item .actions button{padding:8px 10px;border-radius:8px;border:none;cursor:pointer}
+.app-item .actions .open{background:linear-gradient(90deg,#22c55e,#06b6d4);color:#001}
+.app-item .actions .edit{background:linear-gradient(90deg,#f59e0b,#ef4444);color:white}
+.app-item .actions .del{background:crimson;color:white}
+
+/* viewer */
+.viewer-top{display:flex;justify-content:space-between;align-items:center}
+.viewer-controls{display:flex;gap:8px;align-items:center}
+.iframe-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);height:560px;background:white}
+#iframeOverlay{position:absolute;left:14px;right:14px;bottom:14px;padding:10px;background:rgba(0,0,0,0.6);color:white;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:8px}
+.iframe-overlay.hidden{display:none}
+iframe{width:100%;height:100%;border:0;display:block}
+
+/* logs */
+.logs{margin-top:10px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005))}
+pre{color:var(--muted);margin:0;white-space:pre-wrap;max-height:140px;overflow:auto}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)}
+.modal.show{display:flex}
+.modal-card{width:min(920px,94%);background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+/* footer */
+.footer{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px}
+
+/* logo intro animation */
+@keyframes logoEnter {
+  0% { transform: scale(0.72); opacity: 0; filter: blur(6px); }
+  60% { transform: scale(1.05); opacity: 1; filter: blur(0); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0); }
+}
+.logo { animation: logoEnter 800ms cubic-bezier(.2,.9,.2,1) both; }
+
+/* responsive */
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .iframe-wrap{height:420px}
+  .logo{width:52px;height:52px}
+}
